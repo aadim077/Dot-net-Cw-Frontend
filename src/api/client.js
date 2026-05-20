@@ -22,7 +22,6 @@ api.interceptors.request.use(
 
 api.interceptors.response.use(
   (response) => {
-    // Automatically unwrap the Result<T> wrapper from the backend
     if (response.data && response.data.isSuccess !== undefined) {
       if (response.data.isSuccess) {
         if ('data' in response.data) {

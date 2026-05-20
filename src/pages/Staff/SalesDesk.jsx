@@ -12,7 +12,7 @@ export default function SalesDesk() {
   const [customerSearch, setCustomerSearch] = useState('');
   const [customers, setCustomers] = useState([]);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
-  const [paymentMethod, setPaymentMethod] = useState(0); // 0 = Cash, 1 = Card, 2 = Credit
+  const [paymentMethod, setPaymentMethod] = useState(0);
   const [notes, setNotes] = useState('');
   const [loading, setLoading] = useState(true);
 
@@ -23,7 +23,7 @@ export default function SalesDesk() {
   const fetchParts = async () => {
     try {
       const res = await api.get('/api/Parts');
-      setParts(res.data.filter(p => p.stockQuantity > 0)); // Only show items in stock
+      setParts(res.data.filter(p => p.stockQuantity > 0));
     } catch (err) {
       toast.error('Failed to load parts catalog');
     } finally {
@@ -34,8 +34,6 @@ export default function SalesDesk() {
   const searchCustomers = async () => {
     if (!customerSearch) return;
     try {
-      // First try phone, then vehicle, then name as a fallback based on user input length/format
-      // For simplicity, we just use the name search here for the UI demo
       const res = await api.get(`/api/CustomerVehicle/search/name?name=${customerSearch}`);
       setCustomers(res.data);
       if (res.data.length === 0) toast('No customers found');
@@ -79,7 +77,7 @@ export default function SalesDesk() {
 
     const payload = {
       customerId: selectedCustomer.id,
-      staffId: user.id, // Using the logged-in staff's ID
+      staffId: user.id,
       paymentMethod,
       notes,
       items: cart.map(i => ({ partId: i.partId, quantity: i.quantity }))
@@ -93,13 +91,12 @@ export default function SalesDesk() {
       setCustomerSearch('');
       setCustomers([]);
       setNotes('');
-      fetchParts(); // Refresh stock
+      fetchParts();
     } catch (err) {
       toast.error(err.response?.data?.message || 'Checkout failed');
     }
   };
 
-  // Calculations
   const subTotal = cart.reduce((sum, item) => sum + (item.unitPrice * item.quantity), 0);
   const loyaltyDiscount = subTotal > 5000 ? subTotal * 0.10 : 0;
   const total = subTotal - loyaltyDiscount;
@@ -120,7 +117,6 @@ export default function SalesDesk() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
-        {/* Parts Catalog Sidebar */}
         <div className="lg:col-span-2 space-y-4">
           <div className="glass-card p-4">
             <div className="relative mb-4">
@@ -161,10 +157,8 @@ export default function SalesDesk() {
           </div>
         </div>
 
-        {/* Checkout / Cart Panel */}
         <div className="space-y-4">
           
-          {/* Customer Selection */}
           <div className="glass-card p-4">
             <h2 className="text-sm font-bold text-white mb-3 uppercase tracking-wider text-slate-400">Customer</h2>
             {selectedCustomer ? (
@@ -205,7 +199,6 @@ export default function SalesDesk() {
             )}
           </div>
 
-          {/* Cart */}
           <div className="glass-card p-4 flex flex-col h-[500px]">
             <div className="flex items-center gap-2 mb-4 pb-3 border-b border-white/10">
               <ShoppingCart className="text-cyan-400" size={18} />

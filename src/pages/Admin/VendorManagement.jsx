@@ -63,7 +63,6 @@ export default function VendorManagement() {
       toast.success('Vendor deleted successfully');
       fetchVendors();
     } catch (err) {
-      // Backend error handling gracefully (Feature 5)
       toast.error(err.response?.data?.message || 'Cannot delete vendor because they have existing parts or invoices linked.');
     }
   };
@@ -158,7 +157,6 @@ export default function VendorManagement() {
         </div>
       </div>
 
-      {/* Vendor Form Modal */}
       {showModal && (
         <div className="modal-overlay" onClick={() => setShowModal(false)}>
           <div className="modal-content" onClick={e => e.stopPropagation()}>

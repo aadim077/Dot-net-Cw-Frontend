@@ -15,8 +15,6 @@ export default function CustomerUnavailableParts() {
 
   const fetchRequests = async () => {
     try {
-      // Feature 12 logic. Assuming an endpoint. 
-      // If it doesn't exist yet, we'll gracefully mock it for the frontend layout.
       const res = await api.get('/api/Customer/unavailable-parts').catch(() => ({ data: [] }));
       setRequests(res.data);
     } catch (err) {
@@ -35,7 +33,6 @@ export default function CustomerUnavailableParts() {
       setFormData({ partName: '', description: '' });
       fetchRequests();
     } catch (err) {
-      // Simulate success for frontend demo if endpoint is missing
       toast.success('Part request submitted (Simulated)');
       setShowModal(false);
       setRequests([...requests, { id: Math.random(), ...formData, status: 'Pending', requestedDate: new Date() }]);

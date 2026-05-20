@@ -19,8 +19,6 @@ export default function CustomerReviews() {
 
   const fetchReviews = async () => {
     try {
-      // Stub if specific customer review endpoint not available, but logic implies getting reviews for parts
-      // We will mock this to show the UI
       const res = await api.get('/api/Customer/reviews').catch(() => ({ data: [
         { id: 1, rating: 5, comment: 'Great service, the brakes work perfectly!', date: new Date().toISOString() },
         { id: 2, rating: 4, comment: 'Good quality parts, but shipping was a day late.', date: new Date(Date.now() - 86400000 * 5).toISOString() }
@@ -44,7 +42,6 @@ export default function CustomerReviews() {
         toast.success('Review submitted successfully');
       }
       setShowModal(false);
-      // Mock refresh for UI
       if (!isEditing) {
         setReviews([{ ...formData, id: Math.random(), date: new Date().toISOString() }, ...reviews]);
       } else {

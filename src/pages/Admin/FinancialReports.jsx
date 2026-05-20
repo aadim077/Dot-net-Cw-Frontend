@@ -22,7 +22,6 @@ export default function FinancialReports() {
 
       const res = await api.get(endpoint);
       
-      // Formatting the API response to fit the charts
       let formattedData = [];
       
       if (type === 'daily') {

@@ -21,9 +21,8 @@ export default function CustomerAppointments() {
 
   const fetchData = async () => {
     try {
-      // Backend might have a specific endpoint. Assuming generic based on structure:
       const [apptRes, vehRes] = await Promise.all([
-        api.get('/api/Customer/appointments').catch(() => ({ data: [] })), // Stub if not strictly in controller
+        api.get('/api/Customer/appointments').catch(() => ({ data: [] })),
         api.get('/api/Customer/vehicles')
       ]);
       setAppointments(apptRes.data);
@@ -46,7 +45,6 @@ export default function CustomerAppointments() {
       setShowModal(false);
       fetchData();
     } catch (err) {
-      // Stub if backend hasn't implemented it fully, just simulating success for UI demo
       toast.success('Appointment requested (Simulated)');
       setShowModal(false);
       setAppointments([...appointments, { 

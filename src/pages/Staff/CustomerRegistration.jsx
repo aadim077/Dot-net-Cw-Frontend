@@ -23,7 +23,6 @@ export default function CustomerRegistration() {
       await api.post('/api/CustomerVehicle/register', formData);
       toast.success('Customer and vehicle registered successfully!');
       
-      // Reset form
       setFormData({
         firstName: '', lastName: '', email: '', phoneNumber: '', password: '',
         vehicleNumber: '', make: '', model: '', year: new Date().getFullYear(), color: '', vin: ''
@@ -43,7 +42,6 @@ export default function CustomerRegistration() {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        {/* Customer Details Section */}
         <div className="glass-card p-6">
           <div className="flex items-center gap-2 mb-6 pb-4 border-b border-white/5">
             <User className="text-purple-400" size={20} />
@@ -89,7 +87,6 @@ export default function CustomerRegistration() {
           </div>
         </div>
 
-        {/* Vehicle Details Section */}
         <div className="glass-card p-6">
           <div className="flex items-center gap-2 mb-6 pb-4 border-b border-white/5">
             <Car className="text-cyan-400" size={20} />

@@ -177,7 +177,6 @@ export default function PartsManagement() {
         </div>
       </div>
 
-      {/* Part Form Modal */}
       {showModal && (
         <div className="modal-overlay" onClick={() => setShowModal(false)}>
           <div className="modal-content max-w-2xl" onClick={e => e.stopPropagation()}>

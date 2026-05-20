@@ -66,12 +66,10 @@ export default function CustomerShop() {
   const handleCheckout = async () => {
     if (cart.length === 0) return;
 
-    // Creating an online order (SaleInvoice with staffId null implies online, or if there's a specific SalesOrder endpoint)
-    // We'll use SaleInvoices here for consistency based on backend design, with a note online order
     const payload = {
       customerId: parseInt(user.id),
-      staffId: null, // Online order
-      paymentMethod: 1, // Card online
+      staffId: null,
+      paymentMethod: 1,
       notes: "Online Web Order",
       items: cart.map(i => ({ partId: i.partId, quantity: i.quantity }))
     };
@@ -81,7 +79,7 @@ export default function CustomerShop() {
       toast.success('Order placed successfully! 10% discount applied if eligible.');
       setCart([]);
       setShowCart(false);
-      fetchParts(); // Refresh stock
+      fetchParts();
     } catch (err) {
       toast.error(err.response?.data?.message || 'Checkout failed');
     }
@@ -189,7 +187,6 @@ export default function CustomerShop() {
         )}
       </div>
 
-      {/* Shopping Cart Drawer/Modal */}
       {showCart && (
         <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm" onClick={() => setShowCart(false)}>
           <div className="w-full max-w-md bg-[#1e1e2e] h-full shadow-2xl flex flex-col border-l border-white/10 animate-fade-in" onClick={e => e.stopPropagation()}>

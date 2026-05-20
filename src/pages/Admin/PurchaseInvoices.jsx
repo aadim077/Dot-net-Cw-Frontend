@@ -57,7 +57,6 @@ export default function PurchaseInvoices() {
     const updated = [...newInvoice.items];
     updated[index][field] = value;
     
-    // Auto-update price if part changes
     if (field === 'partId') {
       const part = parts.find(p => p.id == value);
       if (part) updated[index].unitPrice = part.price;
@@ -175,7 +174,6 @@ export default function PurchaseInvoices() {
         </div>
       </div>
 
-      {/* New Invoice Wizard Modal */}
       {showWizard && (
         <div className="modal-overlay" onClick={() => setShowWizard(false)}>
           <div className="modal-content max-w-3xl" onClick={e => e.stopPropagation()}>

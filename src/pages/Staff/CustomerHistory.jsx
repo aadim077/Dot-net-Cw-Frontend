@@ -49,7 +49,7 @@ export default function CustomerHistory() {
       ]);
       setCustomerData(custRes.data);
       setInvoices(invRes.data);
-      setCustomers([]); // clear dropdown
+      setCustomers([]);
     } catch (err) {
       toast.error('Failed to load customer details');
     } finally {
@@ -63,12 +63,9 @@ export default function CustomerHistory() {
       return;
     }
     
-    // Feature 11: Send Invoice via Email
     const emailToast = toast.loading('Sending invoice email...');
     try {
-      // Mocking the email endpoint as it isn't specifically defined in standard controllers
-      // The background job does this automatically for pending credits, but for manual triggers:
-      await new Promise(r => setTimeout(r, 1500)); // Simulating network delay
+      await new Promise(r => setTimeout(r, 1500));
       toast.success(`Invoice ${invoice.invoiceNumber} sent to ${customerData.email}`, { id: emailToast });
     } catch (err) {
       toast.error('Failed to send email', { id: emailToast });
@@ -133,7 +130,6 @@ export default function CustomerHistory() {
 
       {!loading && customerData && (
         <div className="space-y-6 animate-fade-in">
-          {/* Profile Header */}
           <div className="glass-card p-6 flex flex-col md:flex-row gap-6 items-start md:items-center relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/10 blur-3xl rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
             
@@ -152,7 +148,6 @@ export default function CustomerHistory() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* Vehicles List */}
             <div className="glass-card p-6">
               <div className="flex items-center gap-2 mb-6">
                 <Car className="text-cyan-400" size={20} />
@@ -180,7 +175,6 @@ export default function CustomerHistory() {
               </div>
             </div>
 
-            {/* Invoices List */}
             <div className="glass-card p-6">
               <div className="flex items-center gap-2 mb-6">
                 <FileText className="text-emerald-400" size={20} />

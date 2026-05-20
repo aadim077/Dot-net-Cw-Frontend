@@ -48,11 +48,9 @@ export default function App() {
           }}
         />
         <Routes>
-          {/* Public routes */}
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
 
-          {/* Admin routes */}
           <Route
             path="/admin"
             element={
@@ -69,7 +67,6 @@ export default function App() {
             <Route path="reports" element={<FinancialReports />} />
           </Route>
 
-          {/* Staff routes */}
           <Route
             path="/staff"
             element={
@@ -85,7 +82,6 @@ export default function App() {
             <Route path="history" element={<CustomerHistory />} />
           </Route>
 
-          {/* Customer routes */}
           <Route
             path="/customer"
             element={
@@ -104,7 +100,6 @@ export default function App() {
             <Route path="history" element={<CustomerHistoryView />} />
           </Route>
 
-          {/* Default redirect */}
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
       </BrowserRouter>

@@ -24,7 +24,7 @@ export default function AdminDashboard() {
           parts: parts.length,
           lowStock: parts.filter((p) => p.stockQuantity < (p.minimumStockLevel || 10)).length,
         });
-      } catch { /* ignore */ }
+      } catch { }
       setLoading(false);
     };
     fetchStats();

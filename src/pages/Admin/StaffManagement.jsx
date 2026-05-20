@@ -181,7 +181,6 @@ export default function StaffManagement() {
         </div>
       </div>
 
-      {/* Password Reset Modal */}
       {showPasswordModal && (
         <div className="modal-overlay" onClick={() => setShowPasswordModal(false)}>
           <div className="modal-content" onClick={e => e.stopPropagation()}>
@@ -214,7 +213,6 @@ export default function StaffManagement() {
         </div>
       )}
 
-      {/* Add Staff Modal */}
       {showAddModal && (
         <div className="modal-overlay" onClick={() => setShowAddModal(false)}>
           <div className="modal-content" onClick={e => e.stopPropagation()}>
